@@ -1,0 +1,20 @@
+services:
+    postgres:
+      image: postgres:17
+      container_name: linkforge-user-postgres
+      environment:
+        POSTGRES_DB: linkforge_user_db
+        POSTGRES_USER: linkforge_user
+        POSTGRES_PASSWORD: dev123
+      ports:
+        - "5433:5432"
+      volumes:
+        - linkforge_user_postgres_data:/var/lib/postgresql/data
+      healthcheck:
+        test: [ "CMD-SHELL","pg_isready -U linkforge_user -d linkforge_user_db" ]
+        interval: 10s
+        timeout: 5s
+        retries: 5
+
+volumes:
+  linkforge_user_postgres_data:
