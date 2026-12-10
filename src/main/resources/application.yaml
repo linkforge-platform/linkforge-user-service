@@ -1,3 +1,47 @@
 spring:
   application:
     name: linkforge-user-service
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: true
+
+
+  profiles:
+   default: dev
+
+  flyway:
+    enabled: true
+
+
+server:
+  port: 8081
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+
+
+  endpoint:
+    health:
+      show-details: always
+
+
+logging:
+  level:
+    root: info
+    com.linkforge: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.flywaydb: DEBUG

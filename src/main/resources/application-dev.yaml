@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/linkforge_user_db
+    username: linkforge_user
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false
